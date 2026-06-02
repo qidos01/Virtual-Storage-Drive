@@ -10,7 +10,11 @@ int main(){
     int byteNeeded = 0;
 
     printf("Enter the total capacity of the Virtual Drive: ");
-    scanf("%d", &initialByte);
+    if (scanf("%d", &initialByte) != 1){
+        printf("invalid input!!!");
+        return 1;
+    }
+    
     
     int *storage;
     storage = malloc (initialByte);
