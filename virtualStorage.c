@@ -16,12 +16,13 @@ int main(){
     }
     
     
-    int *storage;
-    storage = malloc (initialByte);
+    char *storage;
+    storage = (char *)malloc (initialByte * sizeof(char));
     if (storage == NULL){
         printf("Not Enough Memory!!!");
         return 1;
     }
+    
     int remaining = initialByte;
     while (remaining > 0){
         printf("What datatype do you want to store? \n");
