@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <malloc.h>
 
 
 int main(){
@@ -25,12 +24,22 @@ int main(){
     
     int remaining = initialByte;
     while (remaining > 0){
+        
         printf("What datatype do you want to store? \n");
         printf("Enter i for int, c for char, d for double \n");
         printf("Datatype: ");
         scanf(" %c", &datatypes);
+        if (datatypes != 'i' && datatypes != 'c' && datatypes != 'd'){
+            printf("incorrect, please enter i, c, or d \n");
+            continue;
+        }
+            
         printf("How many Space do you need?: ");
-        scanf(" %d", &requested);
+        if(scanf(" %d", &requested) != 1){
+            printf("Invalid datatype, Retry! \n");
+            while (getchar() != '\n');
+            continue;
+        }
         
         if (datatypes == 'i'){
             byteNeeded = requested * sizeof(int);
@@ -38,26 +47,23 @@ int main(){
         else if (datatypes == 'c'){
             byteNeeded = requested * sizeof(char);
         }
-        else if (datatypes == 'd'){
+        else{
             byteNeeded = requested * sizeof(double);
         }
-        else {
-            printf("Invalid Datatype!\n");
-            free(storage);
-            return 1;
-        }
+
    
         if (byteNeeded > remaining){
             printf("Storage not granted! The memory capacity %d is less than requested %d \n", remaining, byteNeeded);
             printf("<=================================>\n");
         }
         else {
-            remaining = remaining - byteNeeded;
-            printf("Storage granted! You used %d bytes and the available memory is %d bytes.\n", byteNeeded, remaining);
+            remaining -= byteNeeded;
+            printf("Storage granted! You used %d bytes and the memory address is %p , while the available memory is %d bytes.\n", byteNeeded, (void *)storage, remaining);
             printf("<=================================>\n");
         }
     }
     free(storage);
 
-    return 0;
+     return 0;
 }
+
